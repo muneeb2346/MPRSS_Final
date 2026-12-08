@@ -1,0 +1,213 @@
+/* ========================================
+   DARK MODE
+   Active only when <html data-theme="dark">  (set by the toggle button in App.js).
+   Light mode is untouched. Works with or without glass.css.
+   To remove dark mode: delete the  import './dark.css';  line and the ThemeToggle in App.js.
+   ======================================== */
+
+html[data-theme='dark'] { color-scheme: dark; }
+
+html[data-theme='dark'] body {
+  background: #0b1020;
+  color: #e8edf5;
+}
+
+/* ---- page + glow layer (glass.css) ---- */
+html[data-theme='dark'] body::before {
+  background:
+    radial-gradient(42vw 42vw at 8% 12%,  rgba(66, 133, 244, 0.22), transparent 70%),
+    radial-gradient(38vw 38vw at 92% 8%,  rgba(139, 92, 246, 0.20), transparent 70%),
+    radial-gradient(40vw 40vw at 85% 78%, rgba(16, 185, 129, 0.14), transparent 70%),
+    radial-gradient(36vw 36vw at 10% 88%, rgba(236, 72, 153, 0.13), transparent 70%),
+    #0b1020;
+}
+html[data-theme='dark'] .dashboard { background: transparent; }
+
+/* ---- text ---- */
+html[data-theme='dark'] h1,
+html[data-theme='dark'] h2,
+html[data-theme='dark'] h3,
+html[data-theme='dark'] h4 { color: #f1f5fb; }
+html[data-theme='dark'] p { color: #b4c0d4; }
+html[data-theme='dark'] span,
+html[data-theme='dark'] li,
+html[data-theme='dark'] label { color: #b4c0d4; }
+html[data-theme='dark'] ::selection { background: rgba(99, 179, 237, 0.35); color: #fff; }
+
+html[data-theme='dark'] .dashboard-header h1 {
+  background: linear-gradient(135deg, #f1f5fb, #63b3ed);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-theme='dark'] .dashboard-header p { color: #8fa0ba; }
+
+/* ---- scrollbars ---- */
+html[data-theme='dark'] ::-webkit-scrollbar-track { background: #151b2e; }
+html[data-theme='dark'] ::-webkit-scrollbar-thumb { background: #3b5a8a; }
+html[data-theme='dark'] ::-webkit-scrollbar-thumb:hover { background: #4a73b0; }
+
+/* ---- main cards ---- */
+html[data-theme='dark'] .upload-area,
+html[data-theme='dark'] .risk-score-card,
+html[data-theme='dark'] .risk-breakdown,
+html[data-theme='dark'] .live-log,
+html[data-theme='dark'] .family-classification,
+html[data-theme='dark'] .xai-insights {
+  background: rgba(21, 27, 46, 0.72);
+  border-color: rgba(120, 140, 190, 0.22);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* ---- inner panels ---- */
+html[data-theme='dark'] .breakdown-card,
+html[data-theme='dark'] .family-card,
+html[data-theme='dark'] .xai2-body,
+html[data-theme='dark'] .xai-summary,
+html[data-theme='dark'] .shap-preview,
+html[data-theme='dark'] .log-header,
+html[data-theme='dark'] .log-content,
+html[data-theme='dark'] .drop-zone {
+  background: rgba(30, 38, 62, 0.62);
+  border-color: rgba(120, 140, 190, 0.20);
+}
+html[data-theme='dark'] .breakdown-card:hover,
+html[data-theme='dark'] .family-card:hover { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); }
+
+html[data-theme='dark'] .log-header { border-bottom-color: rgba(120, 140, 190, 0.20); }
+html[data-theme='dark'] .log-entry { border-bottom-color: rgba(120, 140, 190, 0.15); }
+html[data-theme='dark'] .log-entry:hover { background: rgba(255, 255, 255, 0.04); }
+html[data-theme='dark'] .log-time { color: #63b3ed; }
+html[data-theme='dark'] .log-message { color: #e2e8f0; }
+html[data-theme='dark'] .log-title h3 { color: #f1f5fb; }
+html[data-theme='dark'] .log-title svg { color: #63b3ed; }
+html[data-theme='dark'] .log-status { background: rgba(255, 255, 255, 0.08); color: #cbd5e0; }
+html[data-theme='dark'] .log-status.active { background: rgba(72, 187, 120, 0.22); color: #9ae6b4; }
+html[data-theme='dark'] .log-empty,
+html[data-theme='dark'] .log-empty p,
+html[data-theme='dark'] .log-hint { color: #7b88a0; }
+
+/* ---- upload area ---- */
+html[data-theme='dark'] .drop-zone { border-color: rgba(160, 174, 192, 0.35); }
+html[data-theme='dark'] .drop-zone.drag-active { background: rgba(49, 130, 206, 0.20); border-color: #63b3ed; }
+html[data-theme='dark'] .drop-zone.has-file { background: rgba(56, 161, 105, 0.16); border-color: #48bb78; }
+html[data-theme='dark'] .drop-zone h3,
+html[data-theme='dark'] .file-name { color: #f1f5fb; }
+html[data-theme='dark'] .file-size,
+html[data-theme='dark'] .file-limit,
+html[data-theme='dark'] .or-text { color: #8fa0ba; }
+html[data-theme='dark'] .file-type { color: #63b3ed; }
+html[data-theme='dark'] .upload-icon svg { color: #63b3ed; }
+html[data-theme='dark'] .remove-file { background: rgba(229, 62, 62, 0.22); color: #fc8181; }
+html[data-theme='dark'] .remove-file:hover { background: rgba(229, 62, 62, 0.34); }
+html[data-theme='dark'] .error-message { color: #fc8181; }
+
+/* ---- risk score ---- */
+html[data-theme='dark'] .section-title { color: #f1f5fb; }
+html[data-theme='dark'] .circle-bg { stroke: rgba(255, 255, 255, 0.12); }
+html[data-theme='dark'] .score-text { fill: #f1f5fb; }
+html[data-theme='dark'] .score-label { fill: #8fa0ba; }
+html[data-theme='dark'] .score-metadata { border-top-color: rgba(120, 140, 190, 0.22); }
+html[data-theme='dark'] .metadata-item { color: #8fa0ba; }
+html[data-theme='dark'] .risk-badge.safe { background: rgba(72, 187, 120, 0.20); color: #9ae6b4; border-color: rgba(72, 187, 120, 0.45); }
+html[data-theme='dark'] .risk-badge.suspicious { background: rgba(237, 137, 54, 0.20); color: #fbd38d; border-color: rgba(237, 137, 54, 0.45); }
+html[data-theme='dark'] .risk-badge.malicious { background: rgba(229, 62, 62, 0.22); color: #feb2b2; border-color: rgba(229, 62, 62, 0.50); }
+html[data-theme='dark'] .anomaly-alert { background: rgba(229, 62, 62, 0.14); color: #feb2b2; }
+
+/* ---- risk breakdown ---- */
+html[data-theme='dark'] .icon-wrapper { background: rgba(255, 255, 255, 0.08); }
+html[data-theme='dark'] .breakdown-name { color: #cbd5e0; }
+html[data-theme='dark'] .breakdown-value { color: #f1f5fb; }
+html[data-theme='dark'] .breakdown-desc { color: #9aa8bf; }
+html[data-theme='dark'] .progress-bar,
+html[data-theme='dark'] .prob-bar,
+html[data-theme='dark'] .importance-bar-container,
+html[data-theme='dark'] .xai2-track { background: rgba(255, 255, 255, 0.10); }
+html[data-theme='dark'] .combined-risk-footer { border-top-color: rgba(120, 140, 190, 0.22); }
+html[data-theme='dark'] .combined-risk-explanation { color: #b4c0d4; }
+html[data-theme='dark'] .combined-risk-weights { color: #7b88a0; }
+
+/* ---- family classification ---- */
+html[data-theme='dark'] .family-name-row h4 { color: #f1f5fb; }
+/* indigo/pink label colours are set inline in the component; brighten them for dark */
+html[data-theme='dark'] .family-risk { filter: brightness(1.55) saturate(1.1); }
+html[data-theme='dark'] .prob-value { color: #f1f5fb; }
+html[data-theme='dark'] .expand-btn { background: rgba(255, 255, 255, 0.08); color: #cbd5e0; }
+html[data-theme='dark'] .classification-badge { background: rgba(49, 130, 206, 0.20); color: #90cdf4; }
+html[data-theme='dark'] .details-content { border-top-color: rgba(120, 140, 190, 0.22); }
+html[data-theme='dark'] .detail-title,
+html[data-theme='dark'] .detail-section p { color: #b4c0d4; }
+html[data-theme='dark'] .detail-tag { background: rgba(255, 255, 255, 0.08); color: #cbd5e0; }
+html[data-theme='dark'] .detail-tag.behavior { background: rgba(237, 137, 54, 0.20); color: #fbd38d; }
+html[data-theme='dark'] .detail-tag.indicator { background: rgba(229, 62, 62, 0.20); color: #feb2b2; }
+
+/* ---- XAI ---- */
+html[data-theme='dark'] .xai-title h3 { color: #f1f5fb; }
+html[data-theme='dark'] .xai-badge { background: rgba(49, 130, 206, 0.20); color: #90cdf4; }
+html[data-theme='dark'] .info-btn { background: rgba(255, 255, 255, 0.07); border-color: rgba(120, 140, 190, 0.25); color: #cbd5e0; }
+html[data-theme='dark'] .xai-explanation { background: rgba(49, 130, 206, 0.16); color: #cbd5e0; }
+html[data-theme='dark'] .summary-item { color: #b4c0d4; }
+html[data-theme='dark'] .summary-item strong { color: #63b3ed; }
+html[data-theme='dark'] .features-header { border-bottom-color: rgba(120, 140, 190, 0.25); color: #b4c0d4; }
+html[data-theme='dark'] .feature-row { border-bottom-color: rgba(120, 140, 190, 0.15); }
+html[data-theme='dark'] .feature-row:hover { background: rgba(255, 255, 255, 0.04); }
+html[data-theme='dark'] .feature-rank { background: rgba(49, 130, 206, 0.20); color: #90cdf4; }
+html[data-theme='dark'] .feature-name strong { color: #f1f5fb; }
+html[data-theme='dark'] .feature-desc { color: #9aa8bf; }
+html[data-theme='dark'] .importance-value { color: #f1f5fb; }
+html[data-theme='dark'] .shap-footer { border-top-color: rgba(120, 140, 190, 0.22); }
+html[data-theme='dark'] .shap-low,
+html[data-theme='dark'] .shap-high { color: #b4c0d4; }
+html[data-theme='dark'] .shap-note { color: #7b88a0; }
+
+html[data-theme='dark'] .xai2-tab { background: rgba(30, 38, 62, 0.62); border-color: rgba(120, 140, 190, 0.25); color: #b4c0d4; }
+html[data-theme='dark'] .xai2-tab:hover { background: rgba(45, 55, 88, 0.75); }
+html[data-theme='dark'] .xai2-tab.active { background: rgba(49, 130, 206, 0.22); border-color: #63b3ed; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+html[data-theme='dark'] .xai2-tab svg { color: #63b3ed; }
+html[data-theme='dark'] .xai2-tab .xai2-tab-label,
+html[data-theme='dark'] .xai2-tab .xai2-tab-score { color: #f1f5fb; }
+html[data-theme='dark'] .xai2-tab .xai2-tab-sub { color: #8fa0ba; }
+html[data-theme='dark'] .xai2-summary { color: #e2e8f0 !important; }
+html[data-theme='dark'] .xai2-base-box { background: rgba(255, 255, 255, 0.07); border-color: rgba(120, 140, 190, 0.25); }
+html[data-theme='dark'] .xai2-base-box strong { color: #f1f5fb; }
+html[data-theme='dark'] .xai2-small { color: #8fa0ba !important; }
+html[data-theme='dark'] .xai2-arrow { color: #7b88a0; }
+html[data-theme='dark'] .xai2-baseline-text { color: #b4c0d4 !important; }
+html[data-theme='dark'] .xai2-legend { color: #8fa0ba; }
+html[data-theme='dark'] .xai2-row { border-bottom-color: rgba(120, 140, 190, 0.18); }
+html[data-theme='dark'] .xai2-rank { background: rgba(49, 130, 206, 0.20); color: #90cdf4; }
+html[data-theme='dark'] .xai2-name { color: #f1f5fb; }
+html[data-theme='dark'] .xai2-meta { color: #8fa0ba; }
+html[data-theme='dark'] .xai2-axis { background: #8fa0ba; }
+html[data-theme='dark'] .xai2-points { color: #b4c0d4; }
+html[data-theme='dark'] .xai2-points.raises { color: #fc8181; }
+html[data-theme='dark'] .xai2-points.lowers { color: #68d391; }
+html[data-theme='dark'] .xai2-se { color: #7b88a0 !important; }
+html[data-theme='dark'] .xai2-other { color: #b4c0d4; }
+html[data-theme='dark'] .xai2-note { background: rgba(49, 130, 206, 0.16); color: #cbd5e0; }
+html[data-theme='dark'] .xai2-note.warn { background: rgba(237, 137, 54, 0.14); }
+html[data-theme='dark'] .xai2-note p { color: #cbd5e0; }
+html[data-theme='dark'] .xai2-method,
+html[data-theme='dark'] .xai2-legacy-note { color: #7b88a0 !important; }
+html[data-theme='dark'] .xai2-empty { color: #b4c0d4; }
+html[data-theme='dark'] .xai2-empty strong { color: #f1f5fb; }
+html[data-theme='dark'] .feature-impact.positive { color: #fc8181; }
+html[data-theme='dark'] .feature-impact.negative { color: #68d391; }
+
+/* ---- theme toggle ---- */
+html[data-theme='dark'] .theme-toggle {
+  background: #1c2438;
+  border-color: rgba(120, 140, 190, 0.35);
+  color: #fbd38d;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+/* ---- browsers without backdrop-filter: keep cards readable ---- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-theme='dark'] .upload-area,
+  html[data-theme='dark'] .risk-score-card,
+  html[data-theme='dark'] .risk-breakdown,
+  html[data-theme='dark'] .live-log,
+  html[data-theme='dark'] .family-classification,
+  html[data-theme='dark'] .xai-insights { background: #151b2e; }
+}

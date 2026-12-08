@@ -1,0 +1,10 @@
+# Module 4 runs in the SAME Python environment as Module 1 (it needs PyTorch for the LSTM).
+# Most of these are already installed because Modules 1-3 use them; only install what is missing.
+numpy
+scikit-learn
+pandas
+joblib
+flask
+flask-cors
+requests
+# torch  (already installed for Module 1)

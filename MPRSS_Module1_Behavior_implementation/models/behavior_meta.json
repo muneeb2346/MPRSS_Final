@@ -1,0 +1,80 @@
+{
+ "vocab": [
+  "android.telephony.TelephonyManager.getNetworkOperator",
+  "android.telephony.TelephonyManager.getSimOperator",
+  "android.telephony.TelephonyManager.getSimCountryIso",
+  "android.telephony.TelephonyManager.getNetworkCountryIso",
+  "android.telephony.TelephonyManager.listen",
+  "android.net.ConnectivityManager.getActiveNetworkInfo",
+  "android.net.ConnectivityManager.getNetworkInfo",
+  "java.net.URL.<init>",
+  "java.net.URL.getHost",
+  "java.net.URL.openConnection",
+  "java.net.URLConnection.setRequestProperty",
+  "java.net.HttpURLConnection.setRequestMethod",
+  "java.lang.Runtime.exec",
+  "java.lang.reflect.AccessibleObject.setAccessible",
+  "java.lang.reflect.Field.get",
+  "java.lang.Class.forName",
+  "java.lang.Class.getMethod",
+  "javax.crypto.Cipher.getInstance",
+  "javax.crypto.Cipher.doFinal",
+  "javax.crypto.spec.SecretKeySpec.<init>",
+  "java.security.MessageDigest.getInstance",
+  "android.util.Base64.decode",
+  "android.content.pm.PackageManager.getPackageInfo",
+  "android.content.pm.PackageManager.getApplicationInfo",
+  "android.content.pm.PackageManager.hasSystemFeature",
+  "android.content.pm.PackageManager.getActivityInfo",
+  "android.content.pm.PackageManager.checkPermission",
+  "android.content.pm.PackageManager.resolveActivity",
+  "android.content.pm.PackageManager.getInstallerPackageName",
+  "android.provider.Settings$Secure.getString",
+  "java.io.File.exists",
+  "java.io.File.mkdir",
+  "java.io.File.delete",
+  "java.io.File.getParentFile",
+  "java.io.FileOutputStream.<init>",
+  "java.io.FileInputStream.<init>",
+  "android.os.Environment.getExternalStorageDirectory",
+  "android.content.ContextWrapper.registerReceiver",
+  "android.content.ContextWrapper.bindService",
+  "android.content.ContextWrapper.startService",
+  "android.webkit.WebView.loadUrl",
+  "android.webkit.WebSettings.setJavaScriptEnabled",
+  "android.webkit.WebSettings.setAllowFileAccess",
+  "android.webkit.WebView.setWebViewClient"
+ ],
+ "max_len": 64,
+ "min_len": 5,
+ "emb": 16,
+ "hidden": 32,
+ "dropout": 0.3,
+ "trained_at": "2026-11-10T09:35:41.451210",
+ "training_data": {
+  "source": "AndroCT emulator traces, 2018 + 2019 (benign/malware balanced within each year)",
+  "apps": 1088,
+  "rules": "first 500 framework calls per app; monitored APIs only; <=64 calls; >=5 calls; near-duplicate groups kept together in splits"
+ },
+ "evaluation": {
+  "note": "Balanced accuracy (50% = chance), from train_lstm.py with group-aware folds and cross-year tests",
+  "group_aware_cv": {
+   "baseline": 86.0,
+   "baseline_std": 2.5,
+   "lstm": 87.5,
+   "lstm_std": 7.0
+  },
+  "cross_year": {
+   "2018_to_2019": {
+    "baseline": 73.6,
+    "lstm": 64.2
+   },
+   "2019_to_2018": {
+    "baseline": 83.2,
+    "lstm": 69.6
+   }
+  },
+  "limitation": "Compare the LSTM with the count baseline and with the shuffled-order run: if the LSTM does not beat them, call order adds no information. Treat the score as weak supporting evidence.",
+  "lstm_shuffled_order_group_cv": 85.4
+ }
+}

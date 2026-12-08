@@ -1,0 +1,21 @@
+{
+ "mode": "real",
+ "vocab_size": 44,
+ "n_apps": 1088,
+ "group_cv": {
+  "baseline": 86.0,
+  "baseline_std": 2.5,
+  "lstm": 87.5,
+  "lstm_std": 7.0
+ },
+ "cross_year": {
+  "2018_to_2019": {
+   "baseline": 73.6,
+   "lstm": 64.2
+  },
+  "2019_to_2018": {
+   "baseline": 83.2,
+   "lstm": 69.6
+  }
+ }
+}

@@ -227,7 +227,7 @@ cd ..
 
 ## Contributors
 
-* **Muhammad Ameen Memon** (3077)
-* **Danish Rehman** (3104)
 * **Muhammad Muneeb** (3066)
+* **Danish Rehman** (3104)
+* **Muhammad Ameen Memon** (3077)
 * **Supervisor:** Ms. Ayesha Zafar Jarral — Department of Computer Science, NUML Islamabad
